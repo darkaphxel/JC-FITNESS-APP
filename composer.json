@@ -1,0 +1,15 @@
+{
+    "require": {
+        "phpmailer/phpmailer": "^7.1",
+        "anthropic-ai/sdk": "*",
+        "symfony/http-client": "*",
+        "nyholm/psr7": "*",
+        "shuchkin/simplexlsxgen": "^1.5",
+        "shuchkin/simplexlsx": "^1.1"
+    },
+    "config": {
+        "allow-plugins": {
+            "php-http/discovery": true
+        }
+    }
+}

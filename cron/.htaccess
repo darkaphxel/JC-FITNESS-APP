@@ -1,0 +1,3 @@
+# Scheduled-task scripts run from the CLI (Task Scheduler / crontab) and the mail worker
+# is launched by includes/mail_queue.php — never serve anything here over HTTP.
+Require all denied

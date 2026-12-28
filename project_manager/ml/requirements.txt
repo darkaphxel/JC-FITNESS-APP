@@ -1,0 +1,7 @@
+flask
+transformers
+torch
+waitress
+sentencepiece
+tiktoken
+protobuf

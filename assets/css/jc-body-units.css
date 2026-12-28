@@ -1,0 +1,56 @@
+/* ════════════════════════════════════════════════════════════════════════
+   JC body units — height / weight fields with a unit switch.
+   Markup: includes/body_units.php · behaviour: assets/js/jc-body-units.js.
+   Inputs keep the host page's own input class (pf-input, jc-input…); this
+   file only adds the switch, the ft/in pair, the unit suffix and the hint.
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* 6px label gap = the staff forms' .jc-form-group gap */
+.jc-bu-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.jc-bu-head > label { margin: 0 !important; }
+
+/* ft · in | cm and kg | lb switch — the negative margin keeps the label row
+   as tall as a plain label, so the inputs line up with the next field's */
+.jc-bu-seg {
+    display: inline-flex; flex-shrink: 0; padding: 2px; margin: -4px 0;
+    background: var(--jc-surface-2); border: 1px solid var(--jc-border); border-radius: var(--jc-radius-pill);
+}
+.jc-bu-seg button {
+    border: 0; background: none; cursor: pointer; white-space: nowrap;
+    padding: 2px 9px; border-radius: var(--jc-radius-pill);
+    font-family: inherit; font-size: 11px; font-weight: 600; line-height: 1.4; color: var(--jc-muted);
+    transition: background var(--jc-ease), color var(--jc-ease), box-shadow var(--jc-ease);
+}
+.jc-bu-seg button:hover { color: var(--jc-text); }
+.jc-bu-seg button[aria-pressed="true"] { background: var(--jc-surface); color: var(--jc-brand-text); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+.jc-bu-seg button:focus-visible { outline: 2px solid var(--jc-brand); outline-offset: 1px; }
+
+.jc-bu-pane[hidden] { display: none !important; }
+.jc-bu-ftin { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.jc-bu-ftin select {
+    width: 100%;
+    -webkit-appearance: none; appearance: none; padding-right: 32px;
+    background-image: linear-gradient(45deg, transparent 50%, var(--jc-muted) 50%),
+                      linear-gradient(135deg, var(--jc-muted) 50%, transparent 50%);
+    background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+
+/* "cm" / "kg" / "lb" inside the box */
+.jc-bu-affix { position: relative; }
+.jc-bu-affix input { width: 100%; padding-right: 44px !important; }
+.jc-bu-affix > span {
+    position: absolute; right: 14px; top: 50%; transform: translateY(-50%); pointer-events: none;
+    font-size: 12.5px; font-weight: 600; color: var(--jc-muted);
+}
+
+.jc-bu .is-invalid { border-color: var(--jc-brand) !important; }
+
+/* Live conversion ("That's 170.2 cm") or the range error */
+.jc-bu-hint { display: flex; align-items: center; gap: 6px; min-height: 1.2em; margin-top: 6px; font-size: 12px; line-height: 1.4; color: var(--jc-muted); }
+.jc-bu-hint i { display: none; font-size: 10px; color: var(--jc-brand-text); }
+.jc-bu-hint.has-val i { display: inline-block; }
+.jc-bu-hint.has-val span { color: var(--jc-text); font-weight: 600; }
+.jc-bu-hint.is-error span { color: var(--jc-brand-text); font-weight: 600; }

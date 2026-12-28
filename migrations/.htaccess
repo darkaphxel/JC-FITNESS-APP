@@ -1,0 +1,2 @@
+# SQL migrations are applied from the CLI / phpMyAdmin — never served over HTTP.
+Require all denied

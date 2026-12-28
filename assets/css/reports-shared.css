@@ -1,0 +1,203 @@
+/* ════════════════════════════════════════════════════════════════════════
+   REPORTS SHARED — Reports (includes/report_view.php) and Analytics
+   (includes/analytics_view.php), PM + BA. Both pages are built from the
+   shared .jc-* components (assets/css/jc-ui.css); this file only adds a few
+   page helpers and the print layout (@media print), scoped to .rpt-shared.
+════════════════════════════════════════════════════════════════════════ */
+/* ════════════════════════════════════════════════════════════════════════
+   REPORTS on the shared components (.jc-*): small screen helpers
+   ════════════════════════════════════════════════════════════════════════ */
+.rpt-shared .rp-print-header,
+.rpt-shared .rp-print-note { display: none; }
+.rpt-shared .rp-align-center { align-items: center; }
+.rpt-shared .rp-card-note { margin: 0; padding: 12px 16px 0; }
+.rpt-shared .jc-table td.rp-comment { min-width: 260px; max-width: 520px; white-space: normal; line-height: 1.45; }
+.rpt-shared .rp-legend { padding: 12px 0 0; }
+.rpt-shared .rp-prose p { margin: 0; line-height: 1.55; }
+.rpt-shared .rp-scope-tag { margin-top: 8px; cursor: help; }
+.an-root .an-chart-tall { height: 300px; }
+.an-root .an-estimate { font-size: 28px; margin-top: 8px; }
+
+/* ── Page rhythm (Reports + Analytics): title → filters + tabs as one group → content.
+      One 20px step between every content block, rows and columns alike. ── */
+.rpt-shared.rp-page { gap: 20px; }
+.rpt-shared .rp-controls { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.rpt-shared .rp-body { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.rpt-shared .rp-body > .jc-grid-2 { gap: 20px; }
+.rpt-shared .rp-row > .jc-card { display: flex; flex-direction: column; }
+.rpt-shared .rp-row > .jc-card > .jc-table-wrap { flex: 1 1 auto; }
+/* a chart next to a taller card grows to the row height instead of leaving a blank strip (Chart.js follows its box) */
+.rpt-shared .rp-row > .jc-card > .jc-chart-body { flex: 1 1 auto; display: flex; flex-direction: column; }
+.rpt-shared .rp-row > .jc-card > .jc-chart-body > .jc-chart-box { flex: 1 1 auto; min-height: 280px; overflow: hidden; }
+/* a doughnut in a row card keeps its list beside the ring (jc-ui.css .jc-chart-body--round) */
+.rpt-shared .rp-row > .jc-card > .jc-chart-body--round:not(.is-stacked) { flex-direction: row; align-items: center; }
+
+/* Summary tables inside report cards: denser rows than the long lists */
+.rpt-shared .rp-table > thead > tr > th { height: 38px; }
+.rpt-shared .rp-table > tbody > tr > td { height: 44px; padding-top: 8px; padding-bottom: 8px; }
+.rpt-shared .rp-table > tfoot > tr > td { padding-top: 11px; padding-bottom: 11px; background: var(--jc-surface-2); }
+.rpt-shared .rp-table .jc-help { margin: 2px 0 0; }
+
+/* Chart + its table side by side (doughnut / bars on the left, numbers on the right) */
+.rpt-shared .rp-split { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); align-items: stretch; min-width: 0; }
+.rpt-shared .rp-split--wide { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+.rpt-shared .rp-split-chart { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.rpt-shared .rp-split-table { border-left: 1px solid var(--jc-border); }
+.rpt-shared .rp-split .jc-legend { display: none; } /* the table's coloured dots are the legend */
+.rpt-shared .rp-split:not(.rp-split--wide) .jc-chart-box { height: 264px; }
+.rpt-shared .rp-chart-md { height: 380px; }
+.rpt-shared .rp-card-note:last-child { padding-bottom: 14px; }
+.rpt-shared .rp-card-note--foot { padding: 12px 16px 14px; border-top: 1px solid var(--jc-border); }
+@media (max-width: 991.98px) {
+    .rpt-shared .rp-split, .rpt-shared .rp-split--wide { grid-template-columns: minmax(0, 1fr); }
+    .rpt-shared .rp-split-table { border-left: 0; border-top: 1px solid var(--jc-border); }
+}
+
+/* Share column: thin bar + percentage */
+.rpt-shared .rp-share { display: inline-flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.rpt-shared .rp-share-bar { width: 64px; height: 6px; border-radius: var(--jc-radius-pill); background: var(--jc-surface-2); overflow: hidden; flex-shrink: 0; }
+.rpt-shared .rp-share-bar > i { display: block; height: 100%; border-radius: inherit; background: var(--jc-brand); }
+.rpt-shared .rp-share-bar > i.is-info    { background: var(--jc-info); }
+.rpt-shared .rp-share-bar > i.is-success { background: var(--jc-success); }
+.rpt-shared .rp-share-bar > i.is-warning { background: var(--jc-warning); }
+.rpt-shared .rp-share-bar > i.is-accent  { background: var(--jc-chart-accent); }
+.rpt-shared .rp-share-bar > i.is-muted   { background: var(--jc-muted); }
+.rpt-shared .rp-share-num { min-width: 46px; text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 575.98px) { .rpt-shared .rp-share-bar { width: 36px; } }
+
+/* Ranked bar list for the small breakdowns (By payment method / branch / status) */
+.rpt-shared .rp-bars { display: flex; flex-direction: column; gap: 18px; padding: 18px 20px 20px; }
+.rpt-shared .rp-bar-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+.rpt-shared .rp-bar-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; color: var(--jc-text); }
+.rpt-shared .rp-bar-val { flex-shrink: 0; font-weight: 600; color: var(--jc-text); font-variant-numeric: tabular-nums; }
+.rpt-shared .rp-bar-track { height: 8px; margin: 8px 0 6px; border-radius: var(--jc-radius-pill); background: var(--jc-surface-2); overflow: hidden; }
+.rpt-shared .rp-bar-track > i { display: block; height: 100%; min-width: 2px; border-radius: inherit; background: var(--jc-brand); }
+.rpt-shared .rp-bar-track > i.is-info    { background: var(--jc-info); }
+.rpt-shared .rp-bar-track > i.is-success { background: var(--jc-success); }
+.rpt-shared .rp-bar-track > i.is-warning { background: var(--jc-warning); }
+.rpt-shared .rp-bar-track > i.is-muted   { background: var(--jc-faint); }
+.rpt-shared .rp-bar-meta { display: flex; justify-content: space-between; gap: 12px; font-size: var(--jc-fs-xs); color: var(--jc-muted); font-variant-numeric: tabular-nums; }
+.rpt-shared .rp-bars-total {
+    display: flex; justify-content: space-between; gap: 12px; margin-top: auto; padding: 12px 20px;
+    border-top: 1px solid var(--jc-border); background: var(--jc-surface-2); font-weight: 600; font-variant-numeric: tabular-nums;
+}
+
+/* Sentiment split (BA Feedback): all feedback, then gym vs trainer sessions */
+.rpt-shared .rp-sent { display: flex; flex-direction: column; gap: 18px; }
+.rpt-shared .rp-sent-row.is-total { padding-bottom: 18px; border-bottom: 1px solid var(--jc-border); }
+.rpt-shared .rp-sent-row.is-total .jc-hbar { height: 14px; }
+.rpt-shared .rp-sent-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.rpt-shared .rp-sent-label { font-weight: 500; color: var(--jc-text); }
+.rpt-shared .rp-sent-row.is-total .rp-sent-label { font-weight: 600; }
+.rpt-shared .rp-sent-meta { font-size: var(--jc-fs-xs); color: var(--jc-muted); font-variant-numeric: tabular-nums; }
+.rpt-shared .rp-sent-meta b { color: var(--jc-text); font-weight: 600; }
+.rpt-shared .rp-sent .rp-legend { padding-top: 0; }
+.rpt-shared .rp-sent .jc-help { margin: -6px 0 0; }
+
+/* In-card switch (New / Expired, By month / By branch) */
+.rpt-shared .rp-switch { flex-wrap: nowrap; }
+.rpt-shared .rp-switch .jc-pill { height: 30px; white-space: nowrap; }
+.rpt-shared .rp-switch .jc-tabbar-count { margin-left: 6px; }
+.rpt-shared [data-rp-panel] > .jc-table-toolbar { border-top: 0; }
+
+/* Special offers (Revenue tab): three headline figures above the per-offer table */
+.rpt-shared .rp-offer-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--jc-border); }
+.rpt-shared .rp-offer-sum > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 14px 20px; }
+.rpt-shared .rp-offer-sum > div + div { border-left: 1px solid var(--jc-border); }
+.rpt-shared .rp-offer-sum span { font-size: var(--jc-fs-xs); font-weight: 500; color: var(--jc-muted); text-transform: uppercase; letter-spacing: .04em; }
+.rpt-shared .rp-offer-sum b { font-size: 20px; font-weight: 700; color: var(--jc-text); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rpt-shared .rp-offer-sum small { font-size: var(--jc-fs-xs); color: var(--jc-muted); }
+.rpt-shared .rp-offer-top { display: flex; align-items: center; gap: 8px; font-size: 16px !important; }
+.rpt-shared .rp-offer-top i { color: var(--jc-warning); font-size: 14px; }
+.rpt-shared .an-offer-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 0 20px 16px; font-size: var(--jc-fs-sm); color: var(--jc-muted); font-variant-numeric: tabular-nums; }
+.rpt-shared .an-offer-legend b { color: var(--jc-text); font-weight: 600; }
+.rpt-shared .an-offer-legend i { color: var(--jc-warning); }
+@media (max-width: 767.98px) {
+    .rpt-shared .rp-offer-sum { grid-template-columns: minmax(0, 1fr); }
+    .rpt-shared .rp-offer-sum > div + div { border-left: 0; border-top: 1px solid var(--jc-border); }
+}
+
+/* "Individual payments are on Payments" pointer under the Revenue tab */
+.rpt-shared .rp-footnote { display: flex; align-items: center; gap: 8px; margin: -4px 0 0; font-size: var(--jc-fs-sm); color: var(--jc-muted); }
+.rpt-shared .rp-footnote a { color: var(--jc-brand-text); font-weight: 500; text-decoration: none; }
+.rpt-shared .rp-footnote a:hover { text-decoration: underline; }
+
+/* ════════════════════════════════════════════════════════════════════════
+   PRINT — only the report prints: the host shell (sidebar, header, loaders,
+   overlays) is hidden, filters/tabs/buttons are hidden, a JC Fitness header
+   with the filter line + generated date is shown, and scroll boxes / client
+   pagination are released so no table is cut off. Colours: the page script
+   flips the theme to light for the print (charts re-theme with it).
+════════════════════════════════════════════════════════════════════════ */
+@media print {
+    @page { margin: 12mm; }
+    body:has(.rpt-shared) > :not(.main-col):not(.app-shell) { display: none !important; }
+    /* BA shell: .main-col lives inside .app-shell next to the sidebar, and
+       #content-area also holds the (hidden) dashboard view + loader */
+    body:has(.rpt-shared) .app-shell { display: block !important; min-height: 0 !important; }
+    body:has(.rpt-shared) .app-shell > :not(.main-col) { display: none !important; }
+    body:has(.rpt-shared) #dashboard-default,
+    body:has(.rpt-shared) #contentLoader { display: none !important; }
+    /* the BA shell fades new pages in — never let a print land mid-fade and come out blank */
+    body:has(.rpt-shared) #dynamic-content,
+    body:has(.rpt-shared) .rpt-shared { animation: none !important; opacity: 1 !important; transform: none !important; }
+    body:has(.rpt-shared) .main-col { margin: 0 !important; min-height: 0 !important; }
+    /* PM: .main-col > main.content-area > .content-area-wrapper > #content-area; BA: main.content-area#content-area */
+    body:has(.rpt-shared) .main-col > :not(.content-area) { display: none !important; }
+    body:has(.rpt-shared) .content-area, body:has(.rpt-shared) .content-area-wrapper, body:has(.rpt-shared) #content-area {
+        padding: 0 !important; margin: 0 !important; overflow: visible !important; height: auto !important; max-height: none !important;
+    }
+    body:has(.rpt-shared) #contentSpinner { display: none !important; }
+    html:has(.rpt-shared), body:has(.rpt-shared) { background: var(--jc-surface) !important; color-scheme: light !important; }
+
+    .rpt-shared { gap: 12px; padding-bottom: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .rpt-shared .rp-no-print, .rpt-shared .rp-screen-head, .rpt-shared .rp-scope-tag,
+    .rpt-shared .jc-values-toggle, .rpt-shared .jc-table-tools, .rpt-shared .jc-table-footer,
+    .rpt-shared .jc-table-empty[data-jc-own] { display: none !important; }
+    .rpt-shared .rp-print-header {
+        display: flex !important; justify-content: space-between; align-items: flex-end; gap: 12px;
+        padding-bottom: 8px; border-bottom: 2px solid var(--jc-brand);
+    }
+    .rpt-shared .rp-print-brand { font-size: 18px; font-weight: 800; color: var(--jc-brand); letter-spacing: .02em; }
+    .rpt-shared .rp-print-title { font-size: 13px; font-weight: 700; color: var(--jc-text); }
+    .rpt-shared .rp-print-meta { font-size: 11px; color: var(--jc-muted); text-align: right; }
+    .rpt-shared .rp-print-note { display: block !important; padding: 6px 8px; font-size: 9.5px; color: var(--jc-muted); border-top: 1px solid var(--jc-border); }
+
+    /* paper can't scroll or page: release scroll boxes, show every row and column */
+    .rpt-shared .jc-card, .rpt-shared .jc-table-wrap { overflow: visible !important; max-height: none !important; }
+    .rpt-shared .jc-table tbody tr[hidden]:not(.jc-table-empty) { display: table-row !important; }
+    .rpt-shared .jc-table [data-priority] { display: table-cell !important; }
+    .rpt-shared .jc-table { font-size: 9.5px; table-layout: auto; }
+    .rpt-shared .jc-table th, .rpt-shared .jc-table td { white-space: normal !important; overflow-wrap: anywhere; height: auto; }
+    .rpt-shared .jc-table > thead > tr > th { position: static; height: auto; padding: 5px 6px; font-size: 8.5px; }
+    .rpt-shared .jc-table > tbody > tr > td, .rpt-shared .jc-table > tfoot > tr > td { padding: 4px 6px; }
+    .rpt-shared .jc-table .jc-num, .rpt-shared .jc-table .jc-nowrap { white-space: nowrap !important; overflow-wrap: normal; }
+    .rpt-shared .jc-table td.rp-comment { min-width: 0 !important; max-width: none !important; overflow-wrap: break-word; }
+    .rpt-shared .jc-table tr { break-inside: avoid; }
+    .rpt-shared .jc-table thead { display: table-header-group; }
+    .rpt-shared .jc-table-toolbar { min-height: 0; padding: 8px 12px; }
+    .rpt-shared .jc-card-header { padding: 8px 12px; }
+    .rpt-shared .jc-card, .rpt-shared .jc-stat { break-inside: avoid; }
+    .rpt-shared .jc-card.is-long { break-inside: auto; }
+    /* long lists get the full page width on paper instead of half of it */
+    .rpt-shared .jc-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px; }
+    .rpt-shared .jc-grid-2 > .is-long { grid-column: 1 / -1; }
+    .rpt-shared .jc-stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px; }
+    .rpt-shared .jc-stat-grid--5 { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+    .rpt-shared .jc-stat-grid > .jc-stat:last-child:nth-child(odd) { grid-column: auto; }
+    .rpt-shared .jc-stat { padding: 10px 12px; gap: 6px; }
+    .rpt-shared .jc-stat-value { font-size: 17px; }
+    .rpt-shared .jc-stat-label, .rpt-shared .jc-stat-foot { font-size: 10px; }
+    .rpt-shared .jc-stat-icon { width: 24px; height: 24px; font-size: 11px; }
+    /* Chart.js sizes the canvas for the screen layout; scale it down to its box */
+    .rpt-shared .jc-chart-body { padding: 8px 12px; }
+    .rpt-shared .jc-chart-box { height: auto; max-height: 220px; overflow: hidden; }
+    .rpt-shared .jc-chart-box canvas { max-width: 100% !important; width: 100% !important; height: auto !important; object-fit: contain; }
+    .rpt-shared .jc-legend { padding: 6px 12px 0; }
+    .rpt-shared .jc-legend-item { font-size: 10px; }
+    /* switch panels: paper shows every panel, one after the other */
+    .rpt-shared [data-rp-panel][hidden] { display: block !important; }
+    .rpt-shared .rp-body { gap: 12px; }
+    .rpt-shared .rp-split { grid-template-columns: 220px minmax(0, 1fr); }
+    .rpt-shared .rp-share-bar { width: 40px; }
+}

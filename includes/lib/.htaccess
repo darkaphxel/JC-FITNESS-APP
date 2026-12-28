@@ -1,0 +1,2 @@
+# Third-party PDF libraries (TCPDF 6.11.4, FPDI 2.6.8) ? PHP includes only, never served over HTTP.
+Require all denied

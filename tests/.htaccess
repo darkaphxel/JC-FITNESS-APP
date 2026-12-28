@@ -1,0 +1,7 @@
+# Test scripts are CLI-only — never serve anything in this folder over HTTP.
+Require all denied
+
+# Exception: the UI kit is a browser page (it checks for a PM / BA login itself).
+<Files "ui_kit.php">
+    Require all granted
+</Files>

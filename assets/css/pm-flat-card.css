@@ -1,0 +1,101 @@
+/* ════════════════════════════════════════════════════════════════════════
+   PM FLAT STAT CARD — single shared stylesheet for the flat/hairline stat
+   card pattern (thin border, no drop shadow, no icon-in-a-box tile,
+   tabular numerals) established in project_manager/dashboard_content.php
+   this session and now the system-wide standard, replacing the older
+   .bm-stat / .tp-stat-card / .mbr-stat icon-tile+shadow pattern.
+
+   Used by: project_manager/dashboard_content.php, branches.php,
+   trainers.php, members.php (linked once from project_manager/dashboard.php,
+   the shell all of those load into as AJAX fragments).
+
+   Tokens are namespaced --pmc-* (PM Card) rather than the generic
+   --surface/--border/--text names dashboard_content.php uses locally,
+   specifically so this file can be linked at the shell <head> level
+   without any risk of overriding the shell's own :root tokens (sidebar,
+   topbar, etc.) — this stylesheet only ever affects elements carrying
+   these specific class names.
+════════════════════════════════════════════════════════════════════════ */
+
+:root {
+    --pmc-red:        #dc3545;
+    --pmc-green:      #12b76a;
+    --pmc-surface:    #ffffff;
+    --pmc-border:     #e5e7eb;
+    --pmc-text:       #0f1115;
+    --pmc-text-2:     #667085;
+    --pmc-text-3:     #98a2b3;
+    --pmc-radius-lg:  12px;
+}
+
+/* Matches the dark-theme values dashboard_content.php's own :root override
+   used before this block was extracted — preserved so dark mode still
+   works for these cards on every page that links this file. */
+[data-theme="dark"] {
+    --pmc-surface: #18181f;
+    --pmc-border:  rgba(255,255,255,0.09);
+    --pmc-text:    #f0f0f8;
+    --pmc-text-2:  #9096a8;
+    --pmc-text-3:  #5c6072;
+}
+
+/* ══ METRIC STRIP — secondary numbers, visibly smaller/lighter ══
+   Hairline dividers via 1px background gap (no per-cell borders/shadows) */
+.pm-strip {
+    display: grid;
+    gap: 1px;
+    background: var(--pmc-border);
+    border: 1px solid var(--pmc-border);
+    border-radius: var(--pmc-radius-lg);
+    overflow: hidden;
+    margin-bottom: 24px;
+    font-variant-numeric: tabular-nums;
+}
+.pm-strip.cols-5 { grid-template-columns: repeat(5, 1fr); }
+.pm-strip.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.pm-strip.cols-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1100px) { .pm-strip.cols-5 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 900px)  { .pm-strip.cols-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px)  { .pm-strip.cols-5, .pm-strip.cols-3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 420px)  { .pm-strip.cols-5, .pm-strip.cols-4, .pm-strip.cols-3 { grid-template-columns: 1fr; } }
+
+.pm-metric { background: var(--pmc-surface); padding: 16px 18px; }
+.pm-metric-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+}
+.pm-metric-text { min-width: 0; flex: 1; }
+.pm-metric-spark { flex-shrink: 0; opacity: .95; }
+.pm-metric-label {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--pmc-text-2);
+    margin-bottom: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.pm-metric-label i { font-size: 11px; color: var(--pmc-text-3); width: 12px; text-align: center; flex-shrink: 0; }
+.pm-metric-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--pmc-text);
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.pm-metric-meta {
+    font-size: 11.5px;
+    color: var(--pmc-text-3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.pm-metric-meta.up   { color: var(--pmc-green); font-weight: 600; }
+.pm-metric-meta.down { color: var(--pmc-red); font-weight: 600; }

@@ -1,0 +1,3 @@
+# Python sentiment service + its venv and setup scripts — never served over HTTP.
+# PHP talks to the service on its local port, not through this folder.
+Require all denied

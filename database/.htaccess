@@ -1,0 +1,2 @@
+# Seeders are CLI-only scripts — never serve anything in this folder over HTTP.
+Require all denied

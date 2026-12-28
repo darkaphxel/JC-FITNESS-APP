@@ -1,0 +1,8 @@
+# includes/ holds server-side PHP only — no direct web access.
+# One exception: session_status.php is a small JSON endpoint that index.php
+# fetches from the browser (logout prompt on the public page).
+Require all denied
+
+<Files "session_status.php">
+    Require all granted
+</Files>

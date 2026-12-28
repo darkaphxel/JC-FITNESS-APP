@@ -1,0 +1,24 @@
+# No auto-generated "Index of /..." pages for folders without an index file
+# (uploads/, vendor/, assets/uploads/ ... were all browsable).
+Options -Indexes
+
+# Block direct web access to secrets/config files that must never be served as-is.
+<FilesMatch "^(\.env(\..*)?|composer\.(json|lock)|package(-lock)?\.json|\.gitignore)$">
+    Require all denied
+</FilesMatch>
+
+# Developer notes, scripts and logs — never part of the site. CSV/TXT stay
+# allowed: chat attachments (uploads/chat_attachments/) are served directly.
+<FilesMatch "\.(md|ps1|bat|sh|py|cfg|lock|log)$">
+    Require all denied
+</FilesMatch>
+<Files "attendance_april25.csv">
+    Require all denied
+</Files>
+
+# Database dumps and archives (e.g. jc_fitness_db.sql, code backups) are never
+# served over HTTP, anywhere in this tree. Settings > Backups downloads go
+# through PHP (readfile), which this doesn't affect.
+<FilesMatch "\.(sql|zip)$">
+    Require all denied
+</FilesMatch>
